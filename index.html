@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Analyse et Visualisation des Données</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="https://cdn.plot.ly/plotly-latest.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; line-height: 1.6; }
+    h1 { text-align: center; color: #2c3e50; }
+    section { margin: 40px 0; }
+    canvas { max-width: 600px; margin: auto; display: block; }
+    #plot { width: 100%; max-width: 700px; margin: auto; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: center; }
+    th { background: #34495e; color: white; }
+  </style>
+</head>
+<body>
+  <h1>Analyse et Visualisation des Données</h1>
+
+  <!-- Résumé -->
+  <section>
+    <h2>Résumé</h2>
+    <p>
+      Chart.js et Plotly.js sont deux bibliothèques JavaScript puissantes pour la visualisation de données.
+      <strong>Chart.js</strong> est léger, simple et idéal pour des graphiques classiques (barres, lignes, camemberts).
+      <strong>Plotly.js</strong> est plus riche, interactif et adapté aux visualisations complexes (3D, cartes, gros volumes).
+    </p>
+    <p>
+      En résumé : Chart.js convient aux projets simples et rapides, tandis que Plotly.js est parfait pour des
+      applications analytiques avancées.
+    </p>
+  </section>
+
+  <!-- Tableau comparatif -->
+  <section>
+    <h2>Tableau comparatif</h2>
+    <table>
+      <tr>
+        <th>Critère</th>
+        <th>Chart.js</th>
+        <th>Plotly.js</th>
+      </tr>
+      <tr>
+        <td>Simples à utiliser</td>
+        <td>Oui</td>
+        <td>Moins simple mais plus riche</td>
+      </tr>
+      <tr>
+        <td>Types de graphiques</td>
+        <td>Barres, lignes, camemberts, radar</td>
+        <td>Très variés (3D, cartes, heatmaps)</td>
+      </tr>
+      <tr>
+        <td>Interactivité</td>
+        <td>Basique</td>
+        <td>Avancée (zoom, hover, filtres)</td>
+      </tr>
+      <tr>
+        <td>Performance</td>
+        <td>Rapide sur petits/moyens jeux</td>
+        <td>Adapté aux gros volumes</td>
+      </tr>
+      <tr>
+        <td>Taille</td>
+        <td>Légère</td>
+        <td>Plus lourde</td>
+      </tr>
+    </table>
+  </section>
+
+  <!-- Chart.js -->
+  <section>
+    <h2>Exemple avec Chart.js (Graphique en barres)</h2>
+    <canvas id="chartjsBar"></canvas>
+    <script>
+      const ctx = document.getElementById('chartjsBar');
+      new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['Janvier', 'Février', 'Mars', 'Avril'],
+          datasets: [{
+            label: 'Ventes (en milliers)',
+            data: [12, 19, 7, 15],
+            backgroundColor: ['#3498db','#2ecc71','#e74c3c','#9b59b6']
+          }]
+        },
+        options: {
+          responsive: true,
+          plugins: {
+            legend: { position: 'top' },
+            title: { display: true, text: 'Ventes mensuelles - Chart.js' }
+          }
+        }
+      });
+    </script>
+  </section>
+
+  <!-- Plotly.js -->
+  <section>
+    <h2>Exemple avec Plotly.js (Graphique en lignes interactif)</h2>
+    <div id="plot"></div>
+    <script>
+      var data = [{
+        x: ['Janvier', 'Février', 'Mars', 'Avril'],
+        y: [12, 19, 7, 15],
+        type: 'scatter',
+        mode: 'lines+markers',
+        line: { color: '#e67e22' }
+      }];
+      var layout = {
+        title: 'Ventes mensuelles - Plotly.js',
+        xaxis: { title: 'Mois' },
+        yaxis: { title: 'Ventes (en milliers)' }
+      };
+      Plotly.newPlot('plot', data, layout);
+    </script>
+  </section>
+
+</body>
+</html>
